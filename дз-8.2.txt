@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+
+void main(List<String> args) {
+  runApp(MaterialApp(home: MyWidget()));
+}
+
+class MyWidget extends StatefulWidget {
+  const MyWidget({super.key});
+
+  @override
+  State<MyWidget> createState() => _MyWidgetState();
+}
+
+class _MyWidgetState extends State<MyWidget> {
+  final List<String> people = [
+    'Have a Seat',
+    'Lazy Yoga',
+    'Exciting Macaron',
+    'Big into Energy',
+    'Coca-Cola',
+  ];
+
+  final Map<String, String> descriptions = {
+    'Have a Seat':
+        'Лабубу в этой коллекции продаются в виде сидячих плюшевых брелоков. Всего в линейке семь цветов, один из которых секретный. Отличие персонажей заключается не только в оттенках, но и в мордочках. По своей популярности монстрик уступает только одной из серий.',
+    'Lazy Yoga':
+        'Lazy Yoga – коллекция, в которой Лабубу представлены не в виде типичных брелоков, а в форме фигурок. Все герои в этой линейке занимаются йогой и сделаны из пластика. Вместо шерсти у них бархат. Всего в наличии 11 зверушек, продаются они вместе с тематическими карточками.',
+    'Exciting Macaron':
+        'Самая популярная коллекция среди всех Лабубу. Именно ее чаще всего носят не только обычные пользователи соцсетей, но и модные инфлюенсеры. Некоторые также путают ее с Have a seat, хотя разница у них есть. Эти брелоки выполнены в пастельных цветах: в линейке шесть обычных брелоков и один секретный.',
+    'Big into Energy':
+        'Big into Energy не сильно отличается от Exciting Macaron и Have a Seat. Главное различие – это цвета: яркие и сочные. У этих малышей более пушистый и длинный мех, а также цветные зубы и глаза. При покупке тебе может попасться один из семи брелоков',
+    'Coca-Cola':
+        'В этой серии Лабубу созданы совместно с газировкой Coca-Cola. Они сделаны в новогоднем стиле: белые монстры с напитком в руках. Из трех героев только один отличается от всех больше всего – секретный. Он коричневого цвета и сидит в большой жестяной банке.',
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Виды Лабубу')),
+      body: ListView.builder(
+        itemCount: people.length,
+        itemBuilder: (context, index) {
+          return ListTile(
+            leading: Text("🤡"),
+            title: Text(people[index]),
+            subtitle: Text("KRINGE"),
+            trailing: Icon(Icons.arrow_forward_ios),
+            onTap: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => DetailScreen(
+                    name: people[index],
+                    description: descriptions[people[index]] ?? 'Нет описания',
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+class DetailScreen extends StatelessWidget {
+  final String name;
+  final String description;
+
+  const DetailScreen({
+    super.key,
+    required this.name,
+    required this.description,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Подробности')),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(name),
+          Row(children: [Text("🤡"), Text("KRINGE")]),
+          SizedBox(height: 10),
+          Text(description),
+        ],
+      ),
+    );
+  }
+}

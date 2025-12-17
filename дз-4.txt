@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MaterialApp(home: MyWidget()));
+}
+
+class MyWidget extends StatelessWidget {
+  const MyWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Column(
+        children: [
+          Expanded(
+            child: Row(
+              children: [
+                Expanded(
+                  child: ColoredBox(
+                    color: Colors.white,
+                    child: Center(child: Text('White')),
+                  ),
+                ),
+                Expanded(
+                  child: ColoredBox(
+                    color: Colors.blue,
+                    child: const Center(child: Text('Blue')),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: ColoredBox(
+              color: Colors.red,
+              child: Center(child: Text('Red')),
+            ),
+          ),
+          Expanded(
+            child: Row(
+              children: [
+                Expanded(
+                  child: ColoredBox(
+                    color: Colors.purple,
+                    child: Center(child: Text('Purple')),
+                  ),
+                ),
+                Expanded(
+                  child: ColoredBox(
+                    color: Colors.amber,
+                    child: Center(child: Text('Amber')),
+                  ),
+                ),
+                Expanded(
+                  child: ColoredBox(
+                    color: Colors.teal,
+                    child: Center(child: Text('Teal')),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
